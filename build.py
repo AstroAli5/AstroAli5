@@ -14,7 +14,7 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-from art import GLYPHS, PAL, PANDA, PANDA_ASLEEP, QUARK, BLOCK, HAND, GHOST
+from art import GLYPHS, PAL, GOAT, GOAT_ASLEEP, QUARK, BLOCK, HAND, GHOST
 
 LOGIN = "AstroAli5"
 OUT = Path(__file__).resolve().parent / "assets"
@@ -150,7 +150,7 @@ FLAME = ("@keyframes f1 { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } } "
 
 
 def flames(x, y, s):
-    """Two jetpack flame frames under the panda's boots, swapped four times a second."""
+    """Two jetpack flame frames under the goat's boots, swapped four times a second."""
     colour = lambda c: "#" + PAL[c]
     fa = runs(["yy...yy", "AA...AA", ".A....A"], x, y, s, colour)
     fb = runs(["yy...yy", "yA...yA", "A....A."], x, y, s, colour)
@@ -194,13 +194,13 @@ def header():
             ptext("@ASTROALI5", 46, 124, 2, RED),
             mono("Particle physics with neural nets, real places", 44, 178, 16, MUTED),
             mono("in Minecraft, and a cloak that makes you disappear.", 44, 202, 16, MUTED),
-            f'<g class="bob">{sprite(PANDA, 560, 34, 6)}{flames(560 + 8 * 6, 34 + 32 * 6, 6)}</g>']
+            f'<g class="bob">{sprite(GOAT, 560, 34, 6)}{flames(560 + 8 * 6, 34 + 32 * 6, 6)}</g>']
     style = (TWINKLE + " " + BOB + " " + FLAME +
              " @keyframes shoot { 0% { transform: translate(120px, 20px); opacity: 0 } 3% { opacity: 1 }"
              " 12% { transform: translate(420px, 120px); opacity: 0 } 100% { transform: translate(420px, 120px); opacity: 0 } }"
              " .shoot { animation: shoot 9s 2s linear infinite; opacity: 0 }")
     return svg(h, "".join(body), style, "Ali Mohamed, AstroAli5: particle physics with neural nets, real places in "
-               "Minecraft, and a cloak that makes you disappear. A pixel panda astronaut floats in space.")
+               "Minecraft, and a cloak that makes you disappear. A pixel goat astronaut floats in space, horns through his helmet.")
 
 
 def streaks(days):
@@ -229,7 +229,7 @@ def dashboard(data):
     body.append(ptext(num, 28, 52, 7, YEL))
     body.append(ptext("DAY" if cur == 1 else "DAYS", 28 + len(num) * 56 + 8, 84, 2, INK))
     body.append(mono(f"longest: {best} day{'s' if best != 1 else ''}", 28, 132, 13, MUTED))
-    mood = (["Panda's awake.", "Keep it going."] if cur else ["Panda fell asleep.", "One commit wakes him up."])
+    mood = (["Goat's awake.", "Keep it going."] if cur else ["Goat fell asleep.", "One commit wakes him up."])
     body.append(mono(mood[0], 28, 154, 13, INK))
     body.append(mono(mood[1], 28, 172, 13, INK))
     # the sky: one star per day, brighter on busier days; last 30 weeks, columns are weeks
@@ -255,8 +255,8 @@ def dashboard(data):
     tx, ty = sx + (last // 7) * cell, sy + (last % 7) * cell
     sky.append(f'<rect x="{tx}" y="{ty}" width="{cell}" height="{cell}" fill="none" stroke="{RED}" stroke-width="2"/>')
     body.append("".join(sky))
-    # panda at the right edge, asleep when the streak is zero
-    body.append(f'<g class="bob">{sprite(PANDA if cur else PANDA_ASLEEP, 700, 20, 4)}'
+    # goat at the right edge, asleep when the streak is zero
+    body.append(f'<g class="bob">{sprite(GOAT if cur else GOAT_ASLEEP, 700, 20, 4)}'
                 f'{flames(700 + 8 * 4, 20 + 32 * 4, 4) if cur else ""}</g>')
     if not cur:
         body.append(f'<g class="zz">{ptext("Z", 786, 26, 1.5, MUTED)}{ptext("Z", 800, 12, 1, MUTED)}</g>')
